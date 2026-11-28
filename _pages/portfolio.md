@@ -15,6 +15,7 @@ description: "Explore four apps for iPhone and iPad, from a CarPlay driving logb
   </header>
   <div class="ui-grid ui-grid--2 ui-portfolio__grid">
     {% for app in site.data.apps %}
+    {% assign article = site.posts | where: "url", app.detail | first %}
     <article class="ui-app-card ui-app-card--{{ app.theme }}">
       <div class="ui-app-card__body">
         <header class="ui-app-card__header">
@@ -24,7 +25,13 @@ description: "Explore four apps for iPhone and iPad, from a CarPlay driving logb
               <span class="ui-app-card__category">{{ app.category | escape }}</span>
               <span>{{ app.devices | escape }}</span>
             </p>
-            <h3>{{ app.name | escape }}</h3>
+            <h3>
+              {% if article %}
+              <a class="ui-link" href="{{ article.url | relative_url }}">{{ app.name | escape }}</a>
+              {% else %}
+              {{ app.name | escape }}
+              {% endif %}
+            </h3>
           </div>
         </header>
         <p class="ui-app-card__description">{{ app.description | escape }}</p>
