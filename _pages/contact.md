@@ -3,25 +3,41 @@ layout: page-custom
 title: "Contact"
 permalink: /contact/
 author_profile: false
+show_title: false
+remove_heading_permalinks: true
+stylesheet_version: contact-channels
+description: "Contact Sahil Satralkar on LinkedIn or X about iOS app builds, feature updates, and technical consultations."
 ---
 
-<section class="ui-section">
-  <h2 class="ui-section__title">Let's work together</h2>
-  <p>Tell me about your app idea. I work on iOS product builds, enhancements, and technical consultations.</p>
-</section>
+{% assign linkedin = site.author.links | where: "label", "LinkedIn" | first %}
+{% assign x_profile = site.author.links | where: "label", "Twitter" | first %}
 
-<section class="ui-section">
-  <p>Contact only via LinkedIn or Twitter.</p>
-  <ul class="ui-contact-links">
-    <li><a href="https://www.linkedin.com/in/sahil-satralkar-1a61b042/">LinkedIn</a></li>
-    <li><a href="https://x.com/sahilsatralkar">Twitter</a></li>
-  </ul>
-</section>
+<div class="ui-contact">
+  <header class="ui-contact__intro">
+    <h1 id="page-title">Let’s work together</h1>
+    <p>Tell me about your app idea or what you’d like to improve. I work on iOS app builds, feature updates, and technical consultations.</p>
+  </header>
 
-<section class="ui-section ui-cta">
-  <h3>What to expect</h3>
-  <ul>
-    <li>Response within 24 hours</li>
-    <li>Response via your chosen social channel</li>
+  <ul class="ui-contact-links" role="list" aria-label="Contact channels">
+    <li>
+      <a href="{{ linkedin.url }}">
+        <span class="ui-contact-links__icon ui-contact-links__icon--linkedin" aria-hidden="true">in</span>
+        <span class="ui-contact-links__profile">
+          <strong>LinkedIn</strong>
+          <span>{{ site.author.name | escape }}</span>
+        </span>
+        <span class="ui-contact-links__arrow" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    <li>
+      <a href="{{ x_profile.url }}">
+        <span class="ui-contact-links__icon" aria-hidden="true">𝕏</span>
+        <span class="ui-contact-links__profile">
+          <strong>X (Twitter)</strong>
+          <span>@{{ x_profile.url | split: '/' | last | escape }}</span>
+        </span>
+        <span class="ui-contact-links__arrow" aria-hidden="true">↗</span>
+      </a>
+    </li>
   </ul>
-</section>
+</div>

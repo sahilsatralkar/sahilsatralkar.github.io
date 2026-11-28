@@ -21,7 +21,7 @@ title                    : "Home"
 title_separator          : "-"
 subtitle                 : # site tagline that appears below site title in masthead
 name                     : "Sahil Satralkar"
-description              : "Sahil Satralkar - iOS Developer with 5+ years experience. Creator of Aquarium Life and Investment Calculators apps. Specializing in Swift, SwiftUI, and native iOS development."
+description              : "Sahil Satralkar is an independent iOS engineer and open-source contributor building native apps with SwiftUI and UIKit, with 12 years of software development experience."
 url                      : "https://sahilsatralkar.github.io"
 baseurl                  : # the subpath of your site, e.g. "/blog"
 repository               : # GitHub username/repo-name e.g. "mmistakes/minimal-mistakes"

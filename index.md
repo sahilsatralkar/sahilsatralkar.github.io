@@ -1,65 +1,58 @@
 ---
 layout: home-custom
-title: "Welcome"
+title: "Sahil Satralkar"
 author_profile: false
 permalink: /
+remove_heading_permalinks: true
+stylesheet_version: home-profile
 ---
 
-{% include ui/hero.html title="Hi, I'm Sahil 👋" subtitle="I design and ship polished iOS experiences with Swift, SwiftUI, and a strong focus on usability, performance, and product clarity." cta_text="View portfolio" cta_link="/portfolio/" %}
+<div class="ui-home">
+  <header class="ui-home__hero">
+    <div class="ui-home__identity">
+      <p class="ui-home__role">Independent iOS engineer</p>
+      <h1 id="page-title">Sahil Satralkar</h1>
+    </div>
+    <div class="ui-home__portrait">
+      <img src="{{ site.author.avatar | relative_url }}" alt="Portrait of Sahil Satralkar" width="1162" height="1460">
+    </div>
+    <div class="ui-home__intro">
+      <p>I build native apps for iPhone and iPad with SwiftUI and UIKit, from architecture and testing through App Store release.</p>
+      <div class="ui-cluster ui-home__actions">
+        <a class="ui-button" href="#home-apps">Explore my apps</a>
+        <a class="ui-link" href="{{ '/about/' | relative_url }}">About me</a>
+      </div>
+    </div>
+  </header>
 
-<section class="ui-section">
-  <h2 class="ui-section__title">What I do</h2>
-  <p>I'm a professional iOS engineer with 5+ years of experience building high-performance applications, from concept and product planning to deployment and maintenance.</p>
-  <p>I focus on shipping clean, maintainable code with thoughtful UX and practical architecture decisions that scale with each feature set.</p>
-</section>
+  <section class="ui-section" aria-labelledby="home-apps">
+    <header class="ui-home__section-header">
+      <h2 class="ui-section__title" id="home-apps">Apps on the App Store</h2>
+      <a class="ui-link ui-home__arrow-link" href="{{ '/portfolio/' | relative_url }}"><span>View full portfolio</span> <span aria-hidden="true">→</span></a>
+    </header>
+    <div class="ui-grid ui-grid--2 ui-home__app-grid">
+      {% for app in site.data.apps %}
+      <article class="ui-app-card ui-app-card--{{ app.theme }} ui-home__app">
+        <div class="ui-home__app-art">
+          <img src="{{ app.icon | prepend: '/assets/images/' | relative_url }}" width="64" height="64" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="ui-home__app-body">
+          <p class="ui-home__app-platform">{{ app.devices | escape }}</p>
+          <h3>{{ app.name | escape }}</h3>
+          <p class="ui-home__app-summary">{{ app.summary | escape }}</p>
+          <a class="ui-link ui-home__arrow-link ui-home__store-link" href="{{ app.store }}" aria-label="App Store: {{ app.name | escape }}"><span>App Store</span> <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
 
-<section class="ui-section">
-  <h2 class="ui-section__title">Tech Stack</h2>
-  <p class="page__content">The tools and disciplines I use to ship reliable Apple platform products.</p>
-  <div class="ui-grid ui-grid--2">
-    <article class="ui-grid__card">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/swift/swift-original.svg" alt="Swift">
-      <h3>Swift & SwiftUI</h3>
-      <p>Modern app architecture with SwiftUI-first interactions and production-ready UX.</p>
-    </article>
-    <article class="ui-grid__card">
-      <img src="https://developer.apple.com/assets/elements/icons/swiftui/swiftui-96x96_2x.png" alt="SwiftUI">
-      <h3>Core Data & CloudKit</h3>
-      <p>Reliable local-first storage and synchronization architecture for meaningful, dependable apps.</p>
-    </article>
-    <article class="ui-grid__card">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/xcode/xcode-original.svg" alt="Xcode">
-      <h3>Testing & Performance</h3>
-      <p>Focused on quality through unit tests, performance checks, and continuous delivery practices.</p>
-    </article>
-    <article class="ui-grid__card">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git">
-      <h3>Clean Collaboration</h3>
-      <p>Versioned releases with practical communication, code review discipline, and maintainable structure.</p>
-    </article>
-  </div>
-</section>
-
-<section class="ui-section">
-  <h2 class="ui-section__title">Featured Projects</h2>
-  <div class="ui-grid ui-grid--2">
-    <article class="ui-portfolio-card">
-      <img class="ui-portfolio-card__image" src="/assets/images/aquarium-life-icon.png" alt="Aquarium Life" loading="lazy">
-      <h3>Aquarium Life</h3>
-      <p>Aquarium health and maintenance companion for hobbyists with reminders, calculators, and data-driven care guidance.</p>
-      <a class="ui-button" href="/portfolio/">View details</a>
-    </article>
-    <article class="ui-portfolio-card">
-      <img class="ui-portfolio-card__image" src="/assets/images/investment-calculators-icon.png" alt="Investment Calculators" loading="lazy">
-      <h3>Investment Calculators</h3>
-      <p>Financial planning toolkit for EMI, SIP, and investment-goal scenarios with precise arithmetic and clean UX.</p>
-      <a class="ui-button" href="/portfolio/">View details</a>
-    </article>
-  </div>
-</section>
-
-<section class="ui-section ui-cta">
-  <h2>Let's build your next app</h2>
-  <p>From strategy and architecture to release and support, I can help you turn your idea into a premium product experience.</p>
-  <a class="ui-button" href="/contact/">Start a conversation</a>
-</section>
+  <section class="ui-section ui-home__experience" aria-labelledby="home-experience">
+    <div>
+      <h2 class="ui-section__title" id="home-experience">Experience &amp; open source</h2>
+      <p>I have 12 years of software development experience across mobile apps and enterprise systems. Before going independent, I took iOS projects from requirements to release at Mutual Mobile, a Grid Dynamics company.</p>
+      <p>I contribute to Firefox for iOS and OpenClaw, with work across iOS interfaces, test automation, and developer tooling.</p>
+    </div>
+    <a class="ui-link ui-home__arrow-link" href="{{ '/contact/' | relative_url }}"><span>Get in touch</span> <span aria-hidden="true">→</span></a>
+  </section>
+</div>
