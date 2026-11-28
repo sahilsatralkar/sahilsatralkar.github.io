@@ -2,33 +2,56 @@
 layout: page-custom
 ---
 
-<div class="ui-section">
-  <section class="taxonomy__section">
-    <div class="taxonomy__index-wrap">
-      <ul class="taxonomy__index">
-        {% assign postsInYear = site.posts | where_exp: "item", "item.hidden != true" | group_by_exp: 'post', 'post.date | date: "%Y"' %}
-        {% for year in postsInYear %}
-          <li>
-            <a href="#{{ year.name }}">
-              <strong>{{ year.name }}</strong> <span class="taxonomy__count">{{ year.items | size }}</span>
-            </a>
-          </li>
+{% assign visible_posts = site.posts | where_exp: "post", "post.hidden != true" %}
+{% assign posts_by_year = visible_posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+
+<div class="ui-blog">
+  <header class="ui-blog__header">
+    <div class="ui-blog__intro">
+      <h1 id="page-title">{{ page.title | escape }}</h1>
+      <p>{{ page.description | escape }}</p>
+    </div>
+    {% if posts_by_year.size > 0 %}
+    <nav class="ui-blog__years" aria-label="Jump to year">
+      <span>Jump to year</span>
+      <ul role="list">
+        {% for year in posts_by_year %}
+        <li><a href="#{{ year.name }}">{{ year.name }}</a></li>
         {% endfor %}
       </ul>
-    </div>
+    </nav>
+    {% endif %}
+  </header>
 
-    {% assign entries_layout = page.entries_layout | default: 'list' %}
-    {% assign postsByYear = site.posts | where_exp: "item", "item.hidden != true" | group_by_exp: 'post', 'post.date | date: "%Y"' %}
-    {% for year in postsByYear %}
-      <section id="{{ year.name }}" class="taxonomy__section">
-        <h2 class="archive__subtitle">{{ year.name }}</h2>
-        <div class="entries-{{ entries_layout }}">
-          {% for post in year.items %}
-            {% include archive-single.html type=entries_layout %}
-          {% endfor %}
-        </div>
-        <a href="#page-title" class="back-to-top">{{ site.data.ui-text[site.locale].back_to_top | default: 'Back to Top' }} &uarr;</a>
-      </section>
-    {% endfor %}
+  {% for year in posts_by_year %}
+  <section class="ui-blog__year" aria-labelledby="{{ year.name }}">
+    <h2 id="{{ year.name }}">{{ year.name }}</h2>
+    <div class="ui-blog__entries">
+      {% for post in year.items %}
+      {% assign title_id = post.id | slugify | prepend: "article-" %}
+      <article class="ui-blog__entry"{% if post.locale %} lang="{{ post.locale }}"{% endif %}>
+        <a class="ui-blog__entry-link" href="{{ post.link | default: post.url | relative_url }}" rel="bookmark" aria-labelledby="{{ title_id }}">
+          <div class="ui-blog__entry-body">
+            <h3 id="{{ title_id }}">{{ post.title | escape }}</h3>
+            <div class="ui-blog__meta">
+              {% unless post.show_date %}
+              <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+              {% endunless %}
+              {% include page__meta.html %}
+            </div>
+          </div>
+          <span class="ui-blog__arrow" aria-hidden="true">→</span>
+        </a>
+        {% if post.link %}
+        <a class="ui-link ui-blog__permalink" href="{{ post.url | relative_url }}" aria-label="Permalink to {{ post.title | escape }}">Permalink</a>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
   </section>
+  {% endfor %}
+
+  {% if posts_by_year.size > 0 %}
+  <a class="ui-link ui-blog__top" href="#page-title">Back to top <span aria-hidden="true">↑</span></a>
+  {% endif %}
 </div>
