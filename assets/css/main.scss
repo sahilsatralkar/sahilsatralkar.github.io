@@ -5,9 +5,13 @@ search: false
 
 @charset "utf-8";
 
+// Use the native UI fonts for both theme components and custom pages.
+$sans-serif: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+$serif: $sans-serif;
+$monospace: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
 @import "minimal-mistakes"; // main partials
-@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap");
 @import "custom/tokens";
 @import "custom/base";
 @import "custom/layout";

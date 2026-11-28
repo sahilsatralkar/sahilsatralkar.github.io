@@ -31,7 +31,6 @@
 }
 
 .masthead .site-title {
-  font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: -0.03em;
   margin-right: 1rem;
@@ -353,7 +352,6 @@
   border-radius: 0.55rem;
   background: #142033;
   color: #fff;
-  font-family: Arial, sans-serif;
   font-size: clamp(0.98rem, 3.5vw, 1.3rem);
   font-weight: 700;
   line-height: 1;
