@@ -4,6 +4,7 @@ permalink: /portfolio/
 layout: page-custom
 author_profile: false
 remove_heading_permalinks: true
+stylesheet_version: portfolio-artwork
 description: "Explore four apps for iPhone and iPad, from a CarPlay driving logbook to a camera for your microscope."
 apps:
   - name: "Driving Hours Tracker"
