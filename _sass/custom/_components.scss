@@ -605,6 +605,20 @@
   line-height: 1.17;
 }
 
+.page__content .ui-portfolio .ui-app-card h3 a {
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .page__content .ui-portfolio .ui-app-card h3 a:hover {
+    color: var(--app-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+}
+
 .page__content .ui-app-card__description {
   margin: 0;
   color: var(--text-muted);
@@ -693,39 +707,28 @@
 
 .ui-app-card__actions {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35rem 0.85rem;
-  padding: 0.75rem clamp(1rem, 2vw, 1.35rem);
-  font-size: 0.75rem;
+  padding: 10px clamp(0.65rem, 2vw, 1rem);
 }
 
-.page__content .ui-app-card__actions a {
+.ui-app-card__badge {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  border-radius: var(--radius-sm);
 }
 
-.page__content .ui-app-card__actions .ui-button {
-  padding: 0.45rem 0.8rem;
-  border-color: transparent;
-  background: var(--app-accent);
-  color: #fff;
-  text-decoration: none;
+.ui-app-card__badge img {
+  display: block;
+  max-width: none;
+  width: auto;
+  height: 40px;
+}
+
+.page__content .ui-app-card__badge:hover img {
   box-shadow: none;
 }
 
-.page__content .ui-app-card__actions .ui-button:hover {
-  background: color-mix(in srgb, var(--app-accent) 86%, #000);
-}
-
-.page__content .ui-app-card__actions a:focus-visible {
+.page__content .ui-app-card__badge:focus-visible {
   outline: 2px solid var(--app-accent);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ui-app-card__actions .ui-button {
-    transition: none;
-    transform: none;
-  }
+  outline-offset: 2px;
 }

@@ -4,7 +4,7 @@ permalink: /portfolio/
 layout: page-custom
 author_profile: false
 remove_heading_permalinks: true
-stylesheet_version: portfolio-artwork
+stylesheet_version: portfolio-badge-titles
 description: "Explore four apps for iPhone and iPad, from a CarPlay driving logbook to a camera for your microscope."
 ---
 
@@ -27,7 +27,7 @@ description: "Explore four apps for iPhone and iPad, from a CarPlay driving logb
             </p>
             <h3>
               {% if article %}
-              <a class="ui-link" href="{{ article.url | relative_url }}">{{ app.name | escape }}</a>
+              <a href="{{ article.url | relative_url }}">{{ app.name | escape }}</a>
               {% else %}
               {{ app.name | escape }}
               {% endif %}
@@ -41,8 +41,9 @@ description: "Explore four apps for iPhone and iPad, from a CarPlay driving logb
         <img class="ui-app-card__artwork ui-app-card__artwork--primary" src="{{ app.screenshot | prepend: '/assets/images/' | relative_url }}" alt="{{ app.screenshot_alt | escape }}" loading="lazy" decoding="async">
       </div>
       <footer class="ui-app-card__actions">
-        <a class="ui-button" href="{{ app.store }}" aria-label="View on the App Store: {{ app.name | escape }}">View on the App Store <span aria-hidden="true">↗</span></a>
-        <a class="ui-link" href="{{ app.detail | relative_url }}" aria-label="{{ app.detail_label }}: {{ app.name | escape }}">{{ app.detail_label }}</a>
+        <a class="ui-app-card__badge" href="{{ app.store }}">
+          <img src="{{ '/assets/images/download-on-the-app-store.svg' | relative_url }}" width="120" height="40" alt="Download {{ app.name | escape }} on the App Store">
+        </a>
       </footer>
     </article>
     {% endfor %}
