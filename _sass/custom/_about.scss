@@ -1,0 +1,251 @@
+/* About page profile, career timeline, and credentials. */
+.ui-about__hero {
+  display: grid;
+  grid-template-areas: "identity portrait" "intro intro";
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: clamp(1rem, 4vw, 2.6rem);
+  border-radius: var(--radius-lg);
+  background: radial-gradient(ellipse at 90% 12%, #374d94 0%, transparent 58%), linear-gradient(120deg, #10182b 15%, #192b56 100%);
+  color: var(--text-on-dark);
+}
+
+.ui-about__identity {
+  grid-area: identity;
+}
+
+.ui-about__intro {
+  grid-area: intro;
+  max-width: 51ch;
+}
+
+.ui-about__portrait {
+  grid-area: portrait;
+  width: clamp(3rem, 16vw, 5.75rem);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center 30%;
+  border: 1px solid rgba(215, 227, 255, 0.54);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 12px 28px rgba(7, 13, 32, 0.27);
+}
+
+.page__content .ui-about__hero h1 {
+  margin: 0.28rem 0 0.4rem;
+  color: #fff;
+  font-size: clamp(1.55rem, 5.1vw, 3.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+
+.page__content .ui-about__role,
+.page__content .ui-about__location {
+  margin: 0;
+  color: #cbd9fb;
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.page__content .ui-about__role {
+  font-weight: 600;
+}
+
+.page__content .ui-about__intro > p {
+  margin: 0 0 0.75rem;
+  line-height: 1.55;
+}
+
+.ui-about__actions {
+  column-gap: 1rem;
+  font-size: 0.8rem;
+}
+
+.page__content .ui-about__actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #fff;
+}
+
+.page__content .ui-about__actions .ui-button {
+  border-color: transparent;
+  padding: 0.55rem 0.9rem;
+  background: #e8efff;
+  color: #142653;
+  text-decoration: none;
+  box-shadow: none;
+}
+
+.page__content .ui-about__actions .ui-button:hover {
+  background: #fff;
+}
+
+.page__content .ui-about__actions a:focus-visible {
+  outline: 2px solid #cbd9fb;
+  outline-offset: 3px;
+}
+
+.page__content .ui-about .ui-section__title {
+  margin: 0 0 0.7rem;
+  padding: 0;
+  border: 0;
+}
+
+.page__content .ui-about__timeline,
+.page__content .ui-about__projects {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page__content .ui-about__timeline > li {
+  position: relative;
+  display: grid;
+  gap: 0.3rem 1.1rem;
+  margin: 0;
+  padding: 0 0 1.15rem 1rem;
+  border-inline-start: 1px solid var(--line);
+}
+
+.page__content .ui-about__timeline > li::before {
+  position: absolute;
+  top: 0.4rem;
+  inset-inline-start: -0.22rem;
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: 50%;
+  background: #3e60ba;
+  content: "";
+}
+
+.page__content .ui-about__timeline > li:last-child {
+  padding-bottom: 0;
+}
+
+.ui-about__dates {
+  color: #39518c;
+  font-size: 0.77rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.ui-about__entry {
+  max-width: 77ch;
+}
+
+.page__content .ui-about h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1rem;
+  line-height: 1.28;
+}
+
+.page__content .ui-about__entry p,
+.page__content .ui-about__details p,
+.page__content .ui-about__skills,
+.page__content .ui-about__credentials p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.page__content .ui-about__entry p + p {
+  margin-block-start: 0.45rem;
+}
+
+.page__content .ui-about__entry .ui-about__organization {
+  color: var(--text-high);
+  font-weight: 600;
+}
+
+.page__content .ui-about__entry .ui-about__recognition {
+  margin-top: 0.7rem;
+  padding: 0.55rem 0.75rem;
+  border-inline-start: 3px solid #7189d5;
+  border-radius: 0 0.4rem 0.4rem 0;
+  background: #f2f5ff;
+}
+
+.ui-about__recognition strong {
+  display: block;
+  color: #1b3279;
+}
+
+.ui-about__details {
+  gap: var(--space-md);
+}
+
+.ui-about__details > section,
+.ui-about__credentials .ui-grid > div {
+  min-width: 0;
+  padding: clamp(0.9rem, 2vw, 1.3rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.ui-about__details > section {
+  background: #f8faff;
+}
+
+.page__content .ui-about__projects li {
+  margin: 0;
+}
+
+.page__content .ui-about__projects li + li,
+.ui-about__skills div + div {
+  margin-top: 0.65rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--line);
+}
+
+.ui-about__projects a {
+  color: #2d4a9e;
+  font-size: 0.92rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.page__content .ui-about__skills dt {
+  margin: 0;
+  color: var(--text-high);
+  font-family: inherit;
+  font-weight: 600;
+}
+
+.page__content .ui-about__skills dd {
+  margin: 0;
+  font: inherit;
+}
+
+.ui-about__credentials {
+  margin-bottom: 0;
+}
+
+@media (min-width: 760px) {
+  .ui-about__hero {
+    grid-template-areas: "identity portrait" "intro portrait";
+    column-gap: 2rem;
+    align-items: start;
+  }
+
+  .ui-about__identity {
+    align-self: end;
+  }
+
+  .ui-about__portrait {
+    align-self: center;
+    width: clamp(8rem, 18vw, 13rem);
+    aspect-ratio: 4 / 5;
+  }
+
+  .page__content .ui-about__timeline > li {
+    grid-template-columns: minmax(8.1rem, 16%) minmax(0, 1fr);
+    padding-bottom: 1.3rem;
+  }
+
+  .ui-about__dates {
+    padding-top: 0.1rem;
+  }
+}
