@@ -1,105 +1,104 @@
-/*
- * Layout primitives for responsive structure.
- */
-
-.layout-container {
-  width: var(--content-width);
-  margin-inline: auto;
-  padding: 0 var(--page-gutter);
-}
-
-.ui-shell {
-  margin: clamp(1.4rem, 2.5vw, 2rem) auto 0;
-  padding-bottom: 3.5rem;
-  width: min(100%, var(--content-width));
-  padding-inline: clamp(0.8rem, 2vw, var(--page-gutter));
-}
-
-.ui-page {
-  background: color-mix(in srgb, var(--surface-1) 90%, #fff 10%);
-  border: 1px solid color-mix(in srgb, var(--line-soft) 65%, #fff 35%);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-soft);
-  padding: clamp(1rem, 2.8vw, 2.6rem);
-}
-
 .ui-section {
-  margin-block: var(--space-lg);
+  margin-top: var(--section-gap);
 }
 
-.ui-section__title {
-  margin-bottom: 0.6rem;
-  line-height: 1.22;
+.ui-row, .ui-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem 1.75rem;
+}
+
+.ui-row {
+  justify-content: space-between;
 }
 
 .ui-grid {
   display: grid;
-  gap: 1rem;
+  gap: clamp(1.25rem, 2.5vw, 2.25rem);
 }
 
-.ui-grid--2 {
-  grid-template-columns: repeat(1, minmax(0, 1fr));
-}
-
-.ui-grid--3 {
-  grid-template-columns: repeat(1, minmax(0, 1fr));
-}
-
-.ui-stack {
-  display: grid;
-  gap: 0.9rem;
-}
-
-.ui-cluster {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.ui-section > :first-child {
-  margin-top: 0;
-}
-
-.ui-section ul {
-  margin-top: 0;
-  padding-left: 1.25rem;
-}
-
-/* Keep long-form legal text readable without narrowing the surrounding card. */
-.legal-page .page__content a {
-  overflow-wrap: anywhere;
-}
-
-@media (min-width: 760px) {
-  .microscope-legal-page .ui-page > .page__inner-wrap,
-  .legal-page .ui-page > .page__inner-wrap {
-    max-width: 42rem;
-    margin-inline: auto;
-  }
-}
-
-@media (min-width: 760px) {
-  .ui-page {
-    padding: clamp(1.8rem, 3vw, 2.8rem);
-    margin-inline: 0;
-  }
-
+@media (min-width: 820px) {
   .ui-grid--2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .ui-grid--3 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
-@media (min-width: 980px) {
-  .ui-grid--3 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+.page__content .ui-section__title,
+.ui-blog__year h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.4vw, 2.125rem);
+  font-weight: 660;
+  letter-spacing: -.036em;
+}
 
-  .ui-shell {
-    padding-inline: 0;
-  }
+.ui-page p {
+  color: var(--muted);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.ui-page h3 {
+  font-size: clamp(1.125rem, 1.55vw, 1.375rem);
+  font-weight: 630;
+  margin: 0 0 .5rem;
+}
+
+.ui-page .ui-meta {
+  color: var(--brand);
+  font-size: .875rem;
+  font-weight: 550;
+  margin-bottom: .45rem;
+}
+
+.ui-page .ui-kicker {
+  color: var(--brand);
+  font-size: clamp(.96rem, 1.3vw, 1.125rem);
+  font-weight: 600;
+  letter-spacing: -.015em;
+  line-height: 1.45;
+  margin: 0 0 1rem;
+}
+
+.ui-page .ui-summary {
+  display: block;
+  margin: 1.65rem 0 0;
+  max-width: 44ch;
+  color: var(--muted);
+  font-size: clamp(1.0625rem, 1.5vw, 1.3125rem);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -.018em;
+  text-wrap: balance;
+}
+
+.ui-accent {
+  display: block;
+  color: var(--brand);
+}
+
+// Use the same measure for support pages and long-form articles.
+.legal-page .ui-shell,
+.microscope-legal-page .ui-shell,
+.layout--single .page__content {
+  max-width: 46rem;
+  overflow-wrap: anywhere;
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  line-height: 1.72;
+}
+
+:is(.legal-page, .microscope-legal-page) .ui-shell {
+  margin-inline: auto;
+}
+
+:is(.legal-page, .microscope-legal-page) .ui-page p {
+  color: inherit;
+  margin-block: 1em;
+}
+
+.page__title {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -.04em;
+  overflow-wrap: anywhere;
 }

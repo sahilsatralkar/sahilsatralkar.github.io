@@ -18,6 +18,8 @@
   {%- endcase -%}
 {% endif %}
 
+<script src="{{ '/assets/js/site.js' | relative_url }}"></script>
+
 {% include analytics.html %}
 {% include /comments-providers/scripts.html %}
 
@@ -29,7 +31,8 @@
 
 {% if page.remove_heading_permalinks %}
   <script>
-    window.addEventListener("load", function () {
+    // Run after the theme has added its links, even when the page loads from cache.
+    jQuery(function () {
       document.querySelectorAll(".page__content .header-link").forEach(function (anchor) {
         anchor.remove();
       });

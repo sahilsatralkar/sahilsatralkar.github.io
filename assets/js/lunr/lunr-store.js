@@ -14,6 +14,12 @@ var store = [
       {%- else -%}
         {%- assign teaser = site.teaser -%}
       {%- endif -%}
+      {%- comment -%}Keep results readable when a local teaser is missing.{%- endcomment -%}
+      {%- assign first_character = teaser | slice: 0 -%}
+      {%- if first_character == '/' -%}
+        {%- assign image = site.static_files | where: "path", teaser | first -%}
+        {%- unless image -%}{%- assign teaser = nil -%}{%- endunless -%}
+      {%- endif -%}
       {
         "title": {{ doc.title | jsonify }},
         "excerpt":

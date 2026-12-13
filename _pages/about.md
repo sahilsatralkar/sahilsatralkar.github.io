@@ -10,19 +10,19 @@ description: "About Sahil Satralkar, an iOS engineer and open-source contributor
 ---
 
 <div class="ui-about">
-  <header class="ui-about__hero">
-    <div class="ui-about__identity">
-      <p class="ui-about__role">iOS Engineer &amp; Open-Source Contributor</p>
+  <header class="ui-hero">
+    <div>
+      <p class="ui-kicker">Sangli, India</p>
       <h1 id="page-title">Sahil Satralkar</h1>
-      <p class="ui-about__location">Sangli, India</p>
-    </div>
-    <img class="ui-about__portrait" src="{{ '/assets/images/bio-photo.jpg' | relative_url }}" alt="Portrait of Sahil Satralkar" width="1162" height="1460">
-    <div class="ui-about__intro">
-      <p>I build native iOS apps with SwiftUI and UIKit, from architecture and testing through App Store release. My background spans consumer apps and enterprise banking systems.</p>
-      <div class="ui-cluster ui-about__actions">
-        <a class="ui-button" href="{{ '/portfolio/' | relative_url }}">View portfolio</a>
-        <a class="ui-link" href="{{ '/contact/' | relative_url }}">Get in touch</a>
+      <p class="ui-about__role">iOS Engineer &amp; Open-Source Contributor</p>
+      <p class="ui-summary">I build native iOS apps with SwiftUI and UIKit, from architecture and testing through App Store release. My background spans consumer apps and enterprise banking systems.</p>
+      <div class="ui-actions">
+        <a class="ui-button" href="{{ '/portfolio/' | relative_url }}">View portfolio <span aria-hidden="true">→</span></a>
+        <a class="ui-link" href="{{ '/contact/' | relative_url }}">Get in touch <span aria-hidden="true">→</span></a>
       </div>
+    </div>
+    <div class="ui-about__portrait">
+      <img src="{{ '/assets/images/bio-photo.jpg' | relative_url }}" alt="Portrait of Sahil Satralkar" width="1162" height="1460">
     </div>
   </header>
 

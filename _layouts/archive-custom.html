@@ -6,11 +6,40 @@ layout: page-custom
 {% assign posts_by_year = visible_posts | group_by_exp: "post", "post.date | date: '%Y'" %}
 
 <div class="ui-blog">
-  <header class="ui-blog__header">
-    <div class="ui-blog__intro">
-      <h1 id="page-title">{{ page.title | escape }}</h1>
-      <p>{{ page.description | escape }}</p>
-    </div>
+  {% assign featured = visible_posts | first %}
+  {% if featured %}
+    {% assign app = site.data.apps | where: 'detail', featured.url | first %}
+    <header class="ui-hero">
+      <div>
+        <h1 class="ui-kicker" id="page-title">{{ page.title | escape }} <time datetime="{{ featured.date | date: '%Y-%m-%d' }}">{{ featured.date | date: "%b %-d, %Y" }}</time></h1>
+        <h2 class="ui-blog__feature">
+          {% if app and featured.title contains app.name %}
+            {% assign parts = featured.title | split: app.name %}
+            {{ parts[0] | escape }}<span class="ui-accent">{{ app.name | escape }}</span><span class="ui-summary">{{ parts[1] | escape }}</span>
+          {% else %}
+            {{ featured.title | escape }}
+          {% endif %}
+        </h2>
+        <div class="ui-actions">
+          <a class="ui-button" href="{{ featured.link | default: featured.url | relative_url }}">Read the story <span aria-hidden="true">→</span></a>
+          <a class="ui-link" href="#all-posts">All posts <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      {% if app.theme == "driving" %}
+        {% include devices.html screens="overview drive" pair=true %}
+      {% elsif app %}
+        {% assign screen = app.preview | remove: 'iphone-' | remove: '.webp' %}
+        {% include devices.html screens=screen %}
+      {% else %}
+        {% include devices.html screens="microscope rooms drive" %}
+      {% endif %}
+    </header>
+  {% else %}
+    <h1 id="page-title">{{ page.title | escape }}</h1>
+  {% endif %}
+
+  <div class="ui-row ui-section" id="all-posts">
+    <p>{{ page.description | escape }}</p>
     {% if posts_by_year.size > 0 %}
     <nav class="ui-blog__years" aria-label="Jump to year">
       <span>Jump to year</span>
@@ -21,7 +50,7 @@ layout: page-custom
       </ul>
     </nav>
     {% endif %}
-  </header>
+  </div>
 
   {% for year in posts_by_year %}
   <section class="ui-blog__year" aria-labelledby="{{ year.name }}">

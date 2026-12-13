@@ -12,11 +12,13 @@
   detail_label: How I built it
   summary: "Log practice drives and road trips on iPhone or CarPlay."
   theme: driving
-- name: "Cleaning Schedule: TidyTempo"
+  preview: iphone-drive.webp
+- name: "TidyTempo"
   category: Productivity
   devices: iPhone + iPad
   description: "Plan recurring chores room by room, get reminders, and see what’s due. With Pro, share a household and assign tasks to family members."
   icon: tidytempo-icon.png
+  dark_icon: tidytempo-icon-dark.png
   screenshot: tidytempo-rooms.jpg
   screenshot_alt: "A grid of rooms showing which cleaning tasks are due"
   companion: tidytempo-ipad-activity.jpg
@@ -26,6 +28,7 @@
   detail_label: App support
   summary: "Plan recurring chores and share a cleaning schedule with Pro."
   theme: tidytempo
+  preview: iphone-rooms.webp
 - name: "Microscope App"
   category: Photo & Video
   devices: iPhone
@@ -40,6 +43,7 @@
   detail_label: How I built it
   summary: "Capture photos and video through a physical microscope."
   theme: microscope
+  preview: iphone-microscope.webp
 - name: "Cold Plunge Timer & Log"
   category: Health & Fitness
   devices: iPhone
@@ -54,3 +58,4 @@
   detail_label: How I built it
   summary: "Use a free cold plunge timer and save session history with Pro."
   theme: plunge
+  preview: iphone-plunge.webp

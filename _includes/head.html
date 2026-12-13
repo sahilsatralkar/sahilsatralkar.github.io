@@ -11,13 +11,18 @@
 
 <script>
   document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  // Apply an explicit choice before the stylesheet paints. Otherwise follow the OS.
+  try {
+    const theme = localStorage.getItem('appearance');
+    if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+  } catch {}
   {% if site.enable_copy_code_button -%}
     window.enable_copy_code_button = true;
   {%- endif %}
 </script>
 
 <!-- For all browsers -->
-<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v=sf-pro{% if page.stylesheet_version %}-{{ page.stylesheet_version | uri_escape }}{% endif %}">
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v=unified{% if page.stylesheet_version %}-{{ page.stylesheet_version | uri_escape }}{% endif %}">
 <link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
 

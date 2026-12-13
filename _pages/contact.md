@@ -12,32 +12,21 @@ description: "Contact Sahil Satralkar on LinkedIn or X about iOS app builds, fea
 {% assign linkedin = site.author.links | where: "label", "LinkedIn" | first %}
 {% assign x_profile = site.author.links | where: "label", "Twitter" | first %}
 
-<div class="ui-contact">
-  <header class="ui-contact__intro">
-    <h1 id="page-title">Let’s work together</h1>
-    <p>Tell me about your app idea or what you’d like to improve. I work on iOS app builds, feature updates, and technical consultations.</p>
-  </header>
-
-  <ul class="ui-contact-links" role="list" aria-label="Contact channels">
-    <li>
-      <a href="{{ linkedin.url }}">
-        <span class="ui-contact-links__icon ui-contact-links__icon--linkedin" aria-hidden="true">in</span>
-        <span class="ui-contact-links__profile">
-          <strong>LinkedIn</strong>
-          <span>{{ site.author.name | escape }}</span>
-        </span>
-        <span class="ui-contact-links__arrow" aria-hidden="true">↗</span>
-      </a>
-    </li>
-    <li>
-      <a href="{{ x_profile.url }}">
-        <span class="ui-contact-links__icon" aria-hidden="true">𝕏</span>
-        <span class="ui-contact-links__profile">
-          <strong>X (Twitter)</strong>
-          <span>@{{ x_profile.url | split: '/' | last | escape }}</span>
-        </span>
-        <span class="ui-contact-links__arrow" aria-hidden="true">↗</span>
-      </a>
-    </li>
-  </ul>
-</div>
+<header class="ui-hero ui-contact">
+  <div>
+    <p class="ui-kicker">{{ page.title }}</p>
+    <h1 id="page-title">Let’s work <span class="ui-accent">together</span></h1>
+    <p class="ui-summary">Tell me about your app idea or what you’d like to improve. I work on iOS app builds, feature updates, and technical consultations.</p>
+    <ul class="ui-actions ui-contact__links" aria-label="Contact channels">
+      <li>
+        <a class="ui-button" href="{{ linkedin.url }}">LinkedIn <span aria-hidden="true">↗</span></a>
+        <span>{{ site.author.name | escape }}</span>
+      </li>
+      <li>
+        <a class="ui-link" href="{{ x_profile.url }}">X (Twitter) <span aria-hidden="true">↗</span></a>
+        <span>@{{ x_profile.url | split: '/' | last | escape }}</span>
+      </li>
+    </ul>
+  </div>
+  {% include devices.html screens="overview plunge rooms" %}
+</header>

@@ -1,0 +1,4 @@
+{% if include.app.dark_icon %}
+  <img class="ui-icon ui-icon--dark" src="{{ include.app.dark_icon | prepend: '/assets/images/' | relative_url }}" width="68" height="68" alt="">
+{% endif %}
+<img class="ui-icon" src="{{ include.app.icon | prepend: '/assets/images/' | relative_url }}" width="68" height="68" alt="">

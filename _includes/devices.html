@@ -1,0 +1,7 @@
+{% comment %}App screenshots composited with Apple's silver iPhone 18 Pro Max bezel.{% endcomment %}
+<div class="devices{% if include.pair %} devices--pair{% endif %}" aria-hidden="true">
+  {% assign screens = include.screens | split: " " %}
+  {% for screen in screens %}
+    <img src="{{ '/assets/images/iphone-' | append: screen | append: '.webp' | relative_url }}" width="588" height="1200" alt=""{% if forloop.last %} fetchpriority="high"{% endif %}>
+  {% endfor %}
+</div>

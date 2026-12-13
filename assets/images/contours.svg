@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-464 -360 928 720" preserveAspectRatio="none">
+  <defs>
+    <path id="ring" d="M-220 -80 C-260 -243 -132 -144 -65 -160 S130 -208 160 -148 S270 -73 239 1 S162 61 146 129 S4 143 -55 147 S-187 151 -237 106 S-194 3 -220 -80Z"/>
+    <g id="set" fill="none" stroke="black" stroke-width=".8">
+      <use href="#ring"/>
+      <use href="#ring" transform="scale(1.03) rotate(.7)"/>
+      <use href="#ring" transform="scale(1.06) rotate(1.4)"/>
+      <use href="#ring" transform="scale(1.09) rotate(2.1)"/>
+    </g>
+  </defs>
+  <use href="#set"/>
+  <use href="#set" transform="scale(1.125) rotate(2.8)" opacity=".85"/>
+  <use href="#set" transform="scale(1.265) rotate(5.6)" opacity=".65"/>
+  <use href="#set" transform="scale(1.42) rotate(8.4)" opacity=".4"/>
+  <use href="#set" transform="scale(1.6) rotate(11.2)" opacity=".2"/>
+</svg>

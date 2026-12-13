@@ -1,50 +1,121 @@
-/*
- * Base typography and global resets for the redesigned interface.
- */
-
-html,
-body {
-  scroll-padding-top: 5.5rem;
+html {
+  font-size: 100%;
+  scroll-padding-block-start: 1.5rem;
+  background: var(--paper);
 }
 
 body {
-  background: transparent;
-  color: var(--text-high);
-  line-height: 1.75;
-}
-
-:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--brand) 45%, #ffffff 55%);
-  outline-offset: 2px;
+  color: var(--ink);
+  line-height: 1.6;
+  letter-spacing: -.012em;
 }
 
 h1, h2, h3, h4 {
-  letter-spacing: -0.014em;
+  letter-spacing: -.03em;
+  text-wrap: balance;
 }
 
-.page__inner-wrap,
-.archive {
-  background: transparent;
+a, a:visited, a:hover, a:active {
+  color: var(--brand);
+  text-underline-offset: .18em;
 }
 
-.page__content,
-.archive__content {
-  margin-top: 0;
+body :focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 4px;
 }
 
-.layout--single .page__content p {
+#main, .page__footer, .search-content__inner-wrap {
+  animation: none;
+}
+
+#main {
+  width: var(--content-width);
+  max-width: none;
+  padding: 0;
+}
+
+.page__content h2 {
+  padding: 0;
+  border: 0;
+}
+
+.page__content :is(p, li, dl) {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.page__content :not(pre) > code {
+  background: var(--panel);
+  color: var(--ink);
   overflow-wrap: anywhere;
 }
 
-.author__avatar img,
-.author__avatar {
-  border-radius: 999px;
+// Keep labels accessible before the external icon stylesheet loads.
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-.initial-content {
-  position: relative;
+.page__content :is(h1, h2, h3, h4, h5, h6) .header-link {
+  inset-inline-start: 0;
+  padding-inline-start: .4em;
 }
 
-.ui-shell :focus-visible {
-  border-radius: 10px;
+.page__content .header-link:focus-visible {
+  opacity: 1;
+}
+
+hr, th, td, blockquote {
+  border-color: var(--line);
+}
+
+th, tbody tr:nth-child(even), tbody tr:hover {
+  background: var(--panel);
+}
+
+.search-content .search-input {
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  padding: .35em 0;
+}
+
+.search-content .search-input:focus {
+  border-color: var(--brand);
+}
+
+.search-content__inner-wrap {
+  width: var(--content-width);
+  padding-inline: 0;
+}
+
+.search-content__inner-wrap form {
+  background: none;
+}
+
+.search-content .archive__item {
+  width: 100%;
+  max-width: 46rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1.5rem;
+
+  .archive__item-teaser {
+    float: right;
+    margin: 0 0 1rem 1rem;
+    width: 4rem;
+  }
+
+  .archive__item-teaser img { max-height: 6rem; object-fit: contain; }
+  .archive__item-excerpt { font-size: 1rem; color: var(--muted); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
 }

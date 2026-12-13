@@ -1,32 +1,55 @@
-/*
- * UI design tokens for the redesign.
- */
-
+// These values are shared by the theme shell, custom pages and post layout.
 :root {
-  --surface-0: #f6f8ff;
-  --surface-1: #fefefe;
-  --surface-2: #10182b;
-  --text-high: #0f1726;
-  --text-muted: #54627d;
-  --text-on-dark: #eff3ff;
-  --brand: #2563eb;
-  --brand-2: #7c3aed;
-  --line: #dde5fb;
-  --line-soft: #e8eeff;
-  --shadow-soft: 0 18px 45px rgba(13, 22, 41, 0.08);
-  --shadow-card: 0 16px 30px rgba(34, 54, 99, 0.08);
-  --radius-xl: 26px;
-  --radius-lg: 18px;
-  --radius-sm: 12px;
-  --content-width: min(1120px, 92vw);
-  --page-gutter: clamp(1rem, 3vw, 2rem);
-  --space-lg: clamp(1.4rem, 2.5vw, 2.2rem);
-  --space-md: clamp(1rem, 2vw, 1.4rem);
+  color-scheme: light;
+  --paper: #fff;
+  --panel: #f3f7fd;
+  --ink: #10151c;
+  --muted: #505a68;
+  --brand: #085fdb;
+  --line: #dce4ee;
+  --wash: #ebf4ff;
+  --glow: #bcdcff;
+  --rings: #749fdb;
+  --content-width: min(1236px, 87vw);
+  --section-gap: clamp(2rem, 4vw, 3.5rem);
+  --headline: clamp(2.4rem, 4.75vw, 4.3rem);
+  --light-icon: block;
+  --dark-icon: none;
 }
 
-.layout--home-custom,
-.layout--page-custom,
-.layout--archive-custom {
-  background: radial-gradient(circle at top right, #e4ecff 0%, transparent 44%), var(--surface-0);
-  color: var(--text-high);
+@mixin dark-appearance {
+  color-scheme: dark;
+  --paper: #0b1016;
+  --panel: #131f2a;
+  --ink: #f8fafc;
+  --muted: #bac6d2;
+  --brand: #7aefd2;
+  --line: #32404c;
+  --wash: #0d1b26;
+  --glow: #17445a;
+  --rings: #5ccecb;
+  --light-icon: none;
+  --dark-icon: block;
+}
+
+:root[data-theme="dark"] {
+  @include dark-appearance;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    @include dark-appearance;
+  }
+}
+
+@media (max-width: 960px) {
+  :root {
+    --content-width: calc(100% - 3rem);
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --headline: clamp(1.9rem, 9.7vw, 3.5rem);
+  }
 }

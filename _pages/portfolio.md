@@ -2,6 +2,7 @@
 title: "Portfolio"
 permalink: /portfolio/
 layout: page-custom
+show_title: false
 author_profile: false
 remove_heading_permalinks: true
 stylesheet_version: portfolio-badge-titles
@@ -10,41 +11,37 @@ description: "Explore four apps for iPhone and iPad, from a CarPlay driving logb
 
 <section class="ui-portfolio" aria-labelledby="portfolio-apps">
   <header class="ui-portfolio__intro">
+    <h1 id="page-title" class="ui-kicker">{{ page.title }}</h1>
     <h2 id="portfolio-apps">Apps on the App Store</h2>
     <p>Four apps I’ve built for iPhone, iPad, and CarPlay.</p>
   </header>
   <div class="ui-grid ui-grid--2 ui-portfolio__grid">
     {% for app in site.data.apps %}
     {% assign article = site.posts | where: "url", app.detail | first %}
-    <article class="ui-app-card ui-app-card--{{ app.theme }}">
+    <article class="ui-app-card">
       <div class="ui-app-card__body">
-        <header class="ui-app-card__header">
-          <img class="ui-app-card__icon" src="{{ app.icon | prepend: '/assets/images/' | relative_url }}" width="64" height="64" alt="">
-          <div>
-            <p class="ui-app-card__metadata">
-              <span class="ui-app-card__category">{{ app.category | escape }}</span>
-              <span>{{ app.devices | escape }}</span>
-            </p>
-            <h3>
-              {% if article %}
-              <a href="{{ article.url | relative_url }}">{{ app.name | escape }}</a>
-              {% else %}
-              {{ app.name | escape }}
-              {% endif %}
-            </h3>
-          </div>
-        </header>
-        <p class="ui-app-card__description">{{ app.description | escape }}</p>
-      </div>
-      <div class="ui-app-card__preview">
-        <img class="ui-app-card__artwork ui-app-card__artwork--companion" src="{{ app.companion | prepend: '/assets/images/' | relative_url }}" alt="{{ app.companion_alt | escape }}" loading="lazy" decoding="async">
-        <img class="ui-app-card__artwork ui-app-card__artwork--primary" src="{{ app.screenshot | prepend: '/assets/images/' | relative_url }}" alt="{{ app.screenshot_alt | escape }}" loading="lazy" decoding="async">
-      </div>
-      <footer class="ui-app-card__actions">
+        {% include app-icon.html app=app %}
+        <p class="ui-meta">{{ app.category | escape }} <span>{{ app.devices | escape }}</span></p>
+        <h3>
+          {% if article %}
+            <a href="{{ article.url | relative_url }}">{{ app.name | escape }}</a>
+          {% else %}
+            {{ app.name | escape }}
+          {% endif %}
+        </h3>
+        <p>{{ app.description | escape }}</p>
         <a class="ui-app-card__badge" href="{{ app.store }}">
           <img src="{{ '/assets/images/download-on-the-app-store.svg' | relative_url }}" width="120" height="40" alt="Download {{ app.name | escape }} on the App Store">
         </a>
-      </footer>
+      </div>
+      <img class="ui-app-card__phone" src="{{ app.preview | prepend: '/assets/images/' | relative_url }}" width="588" height="1200" alt="{{ app.screenshot_alt | escape }}" loading="lazy">
+      <details>
+        <summary>More screenshots</summary>
+        <div class="ui-app-card__gallery">
+          <img src="{{ app.screenshot | prepend: '/assets/images/' | relative_url }}" alt="{{ app.screenshot_alt | escape }}" loading="lazy">
+          <img src="{{ app.companion | prepend: '/assets/images/' | relative_url }}" alt="{{ app.companion_alt | escape }}" loading="lazy">
+        </div>
+      </details>
     </article>
     {% endfor %}
   </div>
