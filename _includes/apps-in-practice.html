@@ -1,0 +1,19 @@
+{% assign youtube = site.footer.links | where: "label", "YouTube" | first %}
+{% assign instagram = site.footer.links | where: "label", "Instagram" | first %}
+
+<section class="ui-section ui-row ui-channels" aria-labelledby="apps-in-practice">
+  <div>
+    <h2 class="ui-section__title" id="apps-in-practice">{{ include.title | escape }}</h2>
+    <p>{{ include.description | escape }}</p>
+  </div>
+  <div class="ui-actions">
+    <a class="ui-button" href="{{ youtube.url | escape }}">
+      <i class="{{ youtube.icon }}" aria-hidden="true"></i>
+      Watch on YouTube <span aria-hidden="true">↗</span>
+    </a>
+    <a class="ui-link" href="{{ instagram.url | escape }}">
+      <i class="{{ instagram.icon }}" aria-hidden="true"></i>
+      Follow on Instagram <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</section>

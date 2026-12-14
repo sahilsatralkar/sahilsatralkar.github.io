@@ -46,3 +46,8 @@ description: "Explore apps for iPhone and iPad, from a CarPlay driving logbook t
     {% endfor %}
   </div>
 </section>
+
+{% include apps-in-practice.html
+  title="See my apps in action"
+  description="Follow Apps in Practice for short videos on how to use my apps."
+%}

@@ -40,6 +40,11 @@ stylesheet_version: home-profile
     </div>
   </section>
 
+  {% include apps-in-practice.html
+    title="Apps in Practice"
+    description="Explore my apps through short tutorials, feature walkthroughs and practical tips."
+  %}
+
   <section class="ui-section ui-home__experience" aria-labelledby="home-experience">
     <div>
       <h2 class="ui-section__title" id="home-experience">Experience &amp; open source</h2>
