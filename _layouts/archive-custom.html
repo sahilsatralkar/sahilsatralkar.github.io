@@ -15,7 +15,9 @@ layout: page-custom
         <h2 class="ui-blog__feature">
           {% if app and featured.title contains app.name %}
             {% assign parts = featured.title | split: app.name %}
-            {{ parts[0] | escape }}<span class="ui-accent">{{ app.name | escape }}</span><span class="ui-summary">{{ parts[1] | escape }}</span>
+            {% assign prefix = parts[0] | append: app.name %}
+            {% assign suffix = featured.title | remove_first: prefix %}
+            {{ parts[0] | escape }}<span class="ui-accent">{{ app.name | escape }}</span>{% if suffix != empty %}<span class="ui-summary">{{ suffix | escape }}</span>{% endif %}
           {% else %}
             {{ featured.title | escape }}
           {% endif %}

@@ -6,14 +6,14 @@ show_title: false
 author_profile: false
 remove_heading_permalinks: true
 stylesheet_version: portfolio-badge-titles
-description: "Explore four apps for iPhone and iPad, from a CarPlay driving logbook to a camera for your microscope."
+description: "Explore apps for iPhone and iPad, from a CarPlay driving logbook to a camera for your microscope."
 ---
 
 <section class="ui-portfolio" aria-labelledby="portfolio-apps">
   <header class="ui-portfolio__intro">
     <h1 id="page-title" class="ui-kicker">{{ page.title }}</h1>
     <h2 id="portfolio-apps">Apps on the App Store</h2>
-    <p>Four apps I’ve built for iPhone, iPad, and CarPlay.</p>
+    <p>{{ site.data.apps | size }} apps I’ve built for iPhone, iPad, and CarPlay.</p>
   </header>
   <div class="ui-grid ui-grid--2 ui-portfolio__grid">
     {% for app in site.data.apps %}
